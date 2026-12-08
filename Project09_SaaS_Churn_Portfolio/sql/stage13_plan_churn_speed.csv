@@ -1,0 +1,4 @@
+plan_tier,total_accounts,churned_accounts,churn_rate_pct,avg_days_to_churn
+Enterprise,154,34,22.08,239.9
+Basic,168,37,22.02,207.9
+Pro,178,39,21.91,295.2

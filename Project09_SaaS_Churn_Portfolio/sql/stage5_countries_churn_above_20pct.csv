@@ -1,0 +1,5 @@
+country,total_accounts,churned_accounts,churn_rate_pct
+DE,25,8,32.0
+US,291,68,23.37
+FR,22,5,22.73
+IN,49,10,20.41

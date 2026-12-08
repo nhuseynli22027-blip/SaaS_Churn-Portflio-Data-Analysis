@@ -1,0 +1,32 @@
+table_name,column_name,data_type,meaning,allowed_values
+accounts,account_id,TEXT,Unique customer account ID (Primary Key),A-xxxxxx
+accounts,account_name,TEXT,Fictional company name,Company_0 to Company_499
+accounts,industry,TEXT,Industry sector,"EdTech, FinTech, DevTools, HealthTech, Cybersecurity"
+accounts,country,TEXT,ISO-2 country code,"US, UK, IN, AU, DE, CA, FR"
+accounts,signup_date,DATE,Account creation date (standardized),YYYY-MM-DD
+accounts,referral_source,TEXT,Marketing acquisition channel,"organic, ads, event, partner, other, unknown"
+accounts,plan_tier,TEXT,Standardized initial subscription tier,"Basic, Pro, Enterprise"
+accounts,seats,INTEGER,Number of licensed user seats,>= 1
+accounts,is_trial,BOOLEAN,Trial status indicator,True / False
+accounts,churn_flag,BOOLEAN,Customer churn indicator,True / False
+accounts,signup_month,TEXT,Year and month of signup,YYYY-MM
+accounts,tenure_days,INTEGER,Active days from signup to churn or 2024-12-31,>= 0
+accounts,tenure_band,TEXT,Customer tenure category,"0-3 months, 3-12 months, 12+ months"
+subscriptions,subscription_id,TEXT,Unique subscription ID (Primary Key),S-xxxxxx
+subscriptions,account_id,TEXT,Foreign key referencing accounts,A-xxxxxx
+subscriptions,start_date,DATE,Subscription start date,YYYY-MM-DD
+subscriptions,end_date,DATE,Subscription end date (null if active),YYYY-MM-DD or NULL
+subscriptions,plan_tier,TEXT,Standardized subscription plan tier,"Basic, Pro, Enterprise"
+subscriptions,seats,INTEGER,Licensed seats for this subscription,>= 1
+subscriptions,mrr_amount,FLOAT,Monthly Recurring Revenue (USD),>= 0
+subscriptions,arr_amount,FLOAT,Reported Annual Recurring Revenue (USD),>= 0
+subscriptions,billing_frequency,TEXT,Billing cycle frequency,"monthly, annual"
+subscriptions,arr_numpy,FLOAT,Vectorized NumPy ARR (mrr_amount * 12),>= 0
+subscriptions,price_per_seat_numpy,FLOAT,Vectorized NumPy price per seat (USD),>= 0
+subscriptions,subscription_length_months,FLOAT,Duration of subscription in months,>= 0
+churn_events,churn_event_id,TEXT,Unique churn event ID (Primary Key),C-xxxxxx
+churn_events,account_id,TEXT,Foreign key referencing accounts,A-xxxxxx
+churn_events,churn_date,DATE,Date of churn event,YYYY-MM-DD
+churn_events,reason_code,TEXT,Categorized reason for leaving,"features, budget, support, competitor, pricing, unknown"
+churn_events,refund_amount_usd,FLOAT,Refunded amount in USD,>= 0
+churn_events,feedback_text,TEXT,Customer exit comment,Text or 'No feedback provided'
